@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="390" viewBox="0 0 720 390">
+  <rect width="720" height="390" rx="14" fill="#0f172a"/>
+  <rect x="12" y="12" width="696" height="366" rx="10" fill="#111827" stroke="#334155" stroke-width="1.5"/>
+  <text x="28" y="46" font-family="system-ui, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#f8fafc">Before: Unscoped Copper &amp; Soldermask Bleed-Through</text>
+  <rect x="522" y="25" width="170" height="28" rx="14" fill="#7f1d1d"/>
+  <text x="607" y="43" text-anchor="middle" font-family="system-ui, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#fecaca">LAYER BLEED-THROUGH</text>
+  <text x="28" y="74" font-family="system-ui, Segoe UI, sans-serif" font-size="13" fill="#94a3b8">drawPlatedHolePads, drawPcbViaElementsForLayer, and drawPcbSmtPadElementsForLayer omit layer scoping</text>
+  <g transform="translate(28 96)">
+    <rect width="318" height="232" rx="8" fill="#1e293b" stroke="#ef4444" stroke-width="1.2"/>
+    <text x="16" y="26" font-family="system-ui, Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#fca5a5">top_copper Canvas</text>
+    <circle cx="80" cy="116" r="24" fill="#c83434" opacity="0.9"/>
+    <circle cx="80" cy="116" r="11" fill="#ff26e2"/>
+    <text x="80" y="160" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#fecaca">ph_bottom (leaked!)</text>
+    <circle cx="164" cy="76" r="15" fill="#c83434"/>
+    <circle cx="164" cy="76" r="6" fill="#ff26e2"/>
+    <text x="164" y="106" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#cbd5e1">via_blind (top/inner1)</text>
+    <circle cx="246" cy="150" r="15" fill="#c83434"/>
+    <circle cx="246" cy="150" r="6" fill="#ff26e2"/>
+    <text x="246" y="180" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#cbd5e1">via_legacy</text>
+    <text x="16" y="214" font-family="system-ui, Segoe UI, sans-serif" font-size="11.5" fill="#fca5a5">Bottom plated holes dispatched into top_copper</text>
+  </g>
+  <g transform="translate(374 96)">
+    <rect width="318" height="232" rx="8" fill="#1e293b" stroke="#ef4444" stroke-width="1.2"/>
+    <text x="16" y="26" font-family="system-ui, Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#fca5a5">bottom_copper / inner1_copper Canvas</text>
+    <circle cx="80" cy="116" r="24" fill="#4d7fc4"/>
+    <circle cx="80" cy="116" r="11" fill="#ff26e2"/>
+    <text x="80" y="160" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#cbd5e1">ph_bottom</text>
+    <circle cx="164" cy="76" r="15" fill="#4d7fc4" opacity="0.9"/>
+    <circle cx="164" cy="76" r="6" fill="#ff26e2"/>
+    <text x="164" y="106" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#fecaca">via_blind (leaked!)</text>
+    <rect x="224" y="96" width="40" height="40" rx="3" fill="#125232" stroke="#22c55e" stroke-dasharray="4 3"/>
+    <rect x="230" y="102" width="28" height="28" fill="#4d7fc4"/>
+    <text x="244" y="154" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#fecaca">top soldermask default!</text>
+    <text x="16" y="214" font-family="system-ui, Segoe UI, sans-serif" font-size="11.5" fill="#fca5a5">Unspanned vias + drawSoldermaskTop defaulted true</text>
+  </g>
+  <text x="28" y="358" font-family="system-ui, Segoe UI, sans-serif" font-size="12.5" fill="#94a3b8">Cause: no elementHitsCopperRenderLayers filter on plated holes/vias; omitted drawSoldermaskTop/Bottom flags.</text>
+</svg>
