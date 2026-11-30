@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="410" viewBox="0 0 720 410">
+  <rect width="720" height="410" rx="14" fill="#0f172a"/>
+  <rect x="12" y="12" width="696" height="386" rx="10" fill="#111827" stroke="#334155" stroke-width="1.5"/>
+  <text x="28" y="42" font-family="system-ui, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#f8fafc">Before: Missing Board/Panel Hover Offsets &amp; Wrong Anchor Point</text>
+  <rect x="526" y="22" width="166" height="26" rx="13" fill="#7f1d1d"/>
+  <text x="609" y="39" text-anchor="middle" font-family="system-ui, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#fecaca">INCOMPLETE ANCHORS</text>
+  <text x="28" y="66" font-family="system-ui, Segoe UI, sans-serif" font-size="12.5" fill="#94a3b8">Hovering nested component stops at group_on_board; Panel/Board offsets vanish or use center instead of anchor_position</text>
+
+  <!-- Panel Outline -->
+  <rect x="94" y="95" width="532" height="260" rx="6" fill="#0b1322" stroke="#475569" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="106" y="114" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#64748b">pcb_panel (panel_1) center=(-15, -12)</text>
+
+  <!-- Board B (missed by PanelAnchorOffsetOverlay) -->
+  <rect x="265" y="225" width="114" height="54" rx="4" fill="#162032" stroke="#64748b" stroke-width="1.2"/>
+  <text x="272" y="243" font-family="ui-monospace, Consolas, monospace" font-size="10.5" fill="#94a3b8">board_b (no pos_mode)</text>
+  <text x="272" y="261" font-family="system-ui, Segoe UI, sans-serif" font-size="10.5" fill="#fca5a5">skipped by panel overlay</text>
+
+  <!-- Panel Center Marker (not connected on component hover) -->
+  <line x1="354" y1="225" x2="366" y2="225" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="360" y1="219" x2="360" y2="231" stroke="#64748b" stroke-width="1.5"/>
+
+  <!-- Board A -->
+  <rect x="415" y="110" width="175" height="105" rx="4" fill="#162032" stroke="#ef4444" stroke-width="1.4"/>
+  <text x="422" y="205" font-family="ui-monospace, Consolas, monospace" font-size="10.5" fill="#fca5a5">board_a (center vs anchor_position ignored)</text>
+  <!-- Missing Panel -> Board A dashed red line -->
+  <line x1="360" y1="225" x2="455" y2="225" stroke="#ef4444" stroke-width="1.2" stroke-dasharray="3,4" opacity="0.5"/>
+  <line x1="455" y1="225" x2="455" y2="188" stroke="#ef4444" stroke-width="1.2" stroke-dasharray="3,4" opacity="0.5"/>
+  <text x="408" y="241" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="10.5" fill="#fca5a5">panel-&gt;board missing on hover</text>
+
+  <!-- Group A -> Nested Child -> Component (the only lines rendered on hover) -->
+  <line x1="478" y1="168" x2="520" y2="168" stroke="white" stroke-width="1.5" stroke-dasharray="4,4"/>
+  <line x1="520" y1="168" x2="520" y2="138" stroke="white" stroke-width="1.5" stroke-dasharray="4,4"/>
+  <text x="499" y="182" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="10.5" font-weight="bold" fill="white">11.00mm</text>
+  <text x="526" y="156" font-family="ui-monospace, Consolas, monospace" font-size="10.5" font-weight="bold" fill="white">12.00mm</text>
+
+  <line x1="520" y1="138" x2="545" y2="138" stroke="white" stroke-width="1.5" stroke-dasharray="4,4"/>
+  <line x1="545" y1="138" x2="545" y2="120" stroke="white" stroke-width="1.5" stroke-dasharray="4,4"/>
+  <text x="532" y="150" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="10" font-weight="bold" fill="white">5.00mm</text>
+  <text x="551" y="132" font-family="ui-monospace, Consolas, monospace" font-size="10" font-weight="bold" fill="white">7.00mm</text>
+
+  <!-- Crosshairs for groups, circle for hovered comp -->
+  <line x1="472" y1="168" x2="484" y2="168" stroke="white" stroke-width="1.5"/>
+  <line x1="478" y1="162" x2="478" y2="174" stroke="white" stroke-width="1.5"/>
+  <line x1="514" y1="138" x2="526" y2="138" stroke="white" stroke-width="1.5"/>
+  <line x1="520" y1="132" x2="520" y2="144" stroke="white" stroke-width="1.5"/>
+  <circle cx="545" cy="120" r="3.5" fill="#66ccff" stroke="white" stroke-width="1.2"/>
+
+  <text x="28" y="380" font-family="system-ui, Segoe UI, sans-serif" font-size="12" fill="#fca5a5">Gaps: BoardAnchorOffsetOverlay ignores ancestor groups &amp; anchor_position; PanelAnchorOffsetOverlay ignores component hovers &amp; panel boards without position_mode.</text>
+</svg>
